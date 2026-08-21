@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisma - Studio Seni Visual & Sinema</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js CDN (Untuk State Management Interaktif) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#DEDBC8',
+                        'primary-custom': '#E1E0CC',
+                    },
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-[#E1E0CC] selection:bg-primary selection:text-black min-h-screen overflow-x-hidden relative"
+      x-data="{ mobileMenuOpen: false, colorGrade: 'Warm', activeCapsuleTab: 'sound' }">
+
+    <!-- NAVBAR -->
+    <div class="fixed top-0 left-0 right-0 z-50 flex justify-center p-4 md:p-6 pointer-events-none">
+        <nav class="bg-black/85 backdrop-blur-md rounded-full border border-white/5 px-4 py-2 md:px-8 shadow-[0_10px_40px_rgba(0,0,0,0.8)] flex items-center justify-between w-full max-w-4xl pointer-events-auto transition-all duration-300">
+            <!-- Logo Samping Kiri -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="scrollToSection('hero')">
+                <span class="text-primary font-bold text-sm tracking-widest uppercase font-serif-italic">PRISMA</span>
+                <span class="text-primary text-[9px] bg-white/10 px-1.5 py-0.5 rounded-md">*</span>
+            </div>
+
+            <!-- Navigasi Desktop -->
+            <div class="hidden md:flex items-center gap-4 lg:gap-10">
+                <button onclick="scrollToSection('about')" class="text-xs lg:text-sm tracking-widest uppercase transition-colors duration-300 font-light hover:text-[#E1E0CC] text-[#E1E0CC]/80">Our Story</button>
+                <button onclick="scrollToSection('features')" class="text-xs lg:text-sm tracking-widest uppercase transition-colors duration-300 font-light hover:text-[#E1E0CC] text-[#E1E0CC]/80">Collective</button>
+                <button onclick="scrollToSection('features')" class="text-xs lg:text-sm tracking-widest uppercase transition-colors duration-300 font-light hover:text-[#E1E0CC] text-[#E1E0CC]/80">Workshops</button>
+                <button onclick="scrollToSection('features')" class="text-xs lg:text-sm tracking-widest uppercase transition-colors duration-300 font-light hover:text-[#E1E0CC] text-[#E1E0CC]/80">Programs</button>
+                <button onclick="scrollToSection('footer')" class="text-xs lg:text-sm tracking-widest uppercase transition-colors duration-300 font-light hover:text-[#E1E0CC] text-[#E1E0CC]/80">Inquiries</button>
+            </div>
+
+            <!-- Tombol Hubungi -->
+            <button onclick="scrollToSection('footer')" class="hidden md:flex items-center gap-1.5 text-xs tracking-wider uppercase bg-primary hover:bg-white text-black font-semibold px-4 py-1.5 rounded-full transition-all duration-300 transform active:scale-95">
+                Connect
+            </button>
+
+            <!-- Tombol Menu Seluler -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-primary hover:text-white transition-colors p-1" aria-label="Toggle menu">
+                <i data-lucide="menu" class="w-5 h-5" x-show="!mobileMenuOpen"></i>
+                <i data-lucide="x" class="w-5 h-5" x-show="mobileMenuOpen" x-cloak></i>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Tirai Menu Seluler -->
+    <div class="fixed inset-0 bg-black/98 z-40 flex flex-col justify-center items-center gap-8 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+         :class="mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'" x-cloak>
+        <button onclick="scrollToSection('about')" @click="mobileMenuOpen = false" class="text-2xl font-serif-italic tracking-wider text-primary hover:text-white transition-colors">Our Story</button>
+        <button onclick="scrollToSection('features')" @click="mobileMenuOpen = false" class="text-2xl font-serif-italic tracking-wider text-primary hover:text-white transition-colors">Collective</button>
+        <button onclick="scrollToSection('features')" @click="mobileMenuOpen = false" class="text-2xl font-serif-italic tracking-wider text-primary hover:text-white transition-colors">Workshops</button>
+        <button onclick="scrollToSection('features')" @click="mobileMenuOpen = false" class="text-2xl font-serif-italic tracking-wider text-primary hover:text-white transition-colors">Programs</button>
+        <button onclick="scrollToSection('footer')" @click="mobileMenuOpen = false" class="text-2xl font-serif-italic tracking-wider text-primary hover:text-white transition-colors">Inquiries</button>
+        <button onclick="scrollToSection('footer')" @click="mobileMenuOpen = false" class="mt-4 px-8 py-3 rounded-full bg-primary text-black font-semibold uppercase tracking-wider text-sm hover:bg-white transition-all duration-300">
+            Connect Now
+        </button>
+    </div>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="relative h-screen w-full p-4 md:p-6 overflow-hidden flex flex-col justify-between">
+        <div class="absolute inset-4 md:inset-6 rounded-2xl md:rounded-[2rem] overflow-hidden bg-[#0A0A0A]">
+            
+            <!-- Video Latar Belakang Sinematik dengan Transisi Cross-fade Antara Dua Lapisan -->
+            <div class="absolute inset-0 w-full h-full object-cover overflow-hidden">
+                <!-- Video Utama (A) -->
+                <video id="hero-vid-1" muted playsInline class="drift-bg absolute inset-0 w-full h-full object-cover opacity-75 transition-opacity duration-[1500ms] ease-in-out">
+                    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4" type="video/mp4">
+                </video>
+                <!-- Video Cadangan (B) untuk memuluskan transisi loop -->
+                <video id="hero-vid-2" muted playsInline class="drift-bg absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[1500ms] ease-in-out">
+                    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <!-- Tekstur Grain Dinamis Bergerak (Menggunakan Animasi Jitter) -->
+            <div class="absolute noise-overlay opacity-[0.35] mix-blend-overlay pointer-events-none"></div>
+
+            <!-- Gradien Sinematik Gelap -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/50 pointer-events-none"></div>
+
+            <!-- Konten Hero Utama -->
+            <div class="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 md:p-16 pull-up-container z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end w-full max-w-8xl mx-auto">
+                    
+                    <!-- Judul Prisma Dengan Asterisk -->
+                    <div class="lg:col-span-8 flex flex-col justify-end h-full">
+                        <div class="relative inline-block w-full select-none">
+                            <h1 class="pull-up-text text-primary-custom text-[23vw] sm:text-[21vw] md:text-[20vw] lg:text-[18vw] xl:text-[16vw] 2xl:text-[15vw] font-medium leading-[0.8] tracking-[-0.07em]" data-asterisk="true">
+                                Prisma
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Informasi Singkat & Tombol Panggilan Aksi -->
+                    <div class="lg:col-span-4 flex flex-col gap-6 lg:pl-6 xl:pl-12">
+                        <p class="text-primary/85 text-sm sm:text-base md:text-md leading-relaxed tracking-wide font-light transition-all duration-1000 delay-300 transform">
+                            Prisma adalah jaringan global seniman visual, sutradara, dan pendongeng yang tidak dibatasi oleh ruang, melainkan disatukan oleh hasrat murni melahirkan mahakarya sinema.
+                        </p>
+
+                        <div class="transition-all duration-1000 delay-500">
+                            <button onclick="scrollToSection('features')" class="group inline-flex items-center gap-2 bg-primary hover:bg-white text-black font-semibold pl-6 pr-2 py-2 rounded-full transition-all duration-300 select-none cursor-pointer text-sm md:text-base hover:gap-3">
+                                <span>Join the lab</span>
+                                <span class="bg-black rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-primary group-hover:scale-105 transition-transform duration-300">
+                                    <i data-lucide="arrow-right" class="w-4 h-4 text-[#DEDBC8]"></i>
+                                </span>
+                              </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT -->
+    <section id="about" class="relative bg-black w-full py-24 px-4 sm:px-6 md:px-12 flex items-center justify-center">
+        <div class="w-full max-w-6xl">
+            <div class="bg-[#101010]/95 border border-white/[0.03] rounded-3xl p-8 sm:p-12 md:p-20 relative overflow-hidden flex flex-col items-center text-center pull-up-container">
+                
+                <!-- Sorotan Glow Latar Belakang -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-primary/5 rounded-full blur-[130px] pointer-events-none"></div>
+
+                <span class="text-primary text-[10px] sm:text-xs tracking-[0.3em] uppercase mb-8 border border-primary/20 px-3 py-1 rounded-full bg-black/40">
+                    Seni Visual & Sinema
+                </span>
+
+                <!-- Kepala Paragraf Dengan Format Multigaya -->
+                <div class="mb-12">
+                    <h2 class="pull-up-text text-center flex flex-wrap justify-center">
+                        <span class="text-primary font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[0.95] mr-2">I am Marcus Chen,</span>
+                        <span class="font-serif-italic text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[0.95] text-primary/90 italic mr-2">a self-taught director.</span>
+                        <span class="text-primary/80 font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[0.95]">I have skills in color grading, visual effects, and narrative design.</span>
+                    </h2>
+                </div>
+
+                <!-- Penjelasan Detil Dengan Efek Opacity Karakter Saat Digulir (Scroll Reveal) -->
+                <div class="max-w-3xl mx-auto border-t border-white/5 pt-12">
+                    <div class="scroll-reveal-paragraph text-primary text-base sm:text-lg md:text-xl font-light tracking-wide leading-relaxed">
+                        Over the last seven years, I have worked with Parallax, a Berlin-based production house that crafts cinema, series, and Noir Studio in Paris. Together, we have created work that has earned international acclaim at several major festivals.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: FEATURES -->
+    <section id="features" class="relative min-h-screen bg-black w-full py-24 px-4 sm:px-6 md:px-12 flex flex-col justify-center overflow-hidden">
+        
+        <!-- Tekstur Latar Belakang Noise Lembut -->
+        <div class="absolute inset-0 bg-noise opacity-[0.03] pointer-events-none"></div>
+
+        <!-- Judul Bagian Fitur -->
+        <div class="w-full max-w-6xl mx-auto mb-16 text-center md:text-left flex flex-col gap-4 pull-up-container">
+            <span class="text-primary text-[10px] sm:text-xs tracking-[0.3em] uppercase max-w-max mx-auto md:mx-0">
+                Ecosystem Kreatif
+            </span>
+            <div>
+                <h2 class="pull-up-text text-primary text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal leading-normal">
+                    Studio-grade workflows for visionary creators.
+                </h2>
+                <h3 class="pull-up-text text-gray-500 text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light mt-1">
+                    Built for pure vision. Powered by art.
+                </h3>
+            </div>
+        </div>
+
+        <!-- Grid Cards Asimetris Dengan Efek Spotlight Mengikuti Mouse & Fitur Unik -->
+        <div class="w-full max-w-6xl mx-auto features-grid-container">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                
+                <!-- CARD 1: COLOR GRADING SIMULATOR (Dinamis, Non-Repetitif!) -->
+                <div class="spotlight-card fade-scale-reveal relative w-full h-full rounded-2xl overflow-hidden bg-[#151515] flex flex-col justify-between p-6 min-h-[420px]">
+                    <div class="spotlight-layer absolute pointer-events-none transition-opacity duration-300 opacity-0 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgba(222,219,200,0.08)_0%,transparent_70%)] inset-0 z-20"></div>
+                    
+                    <!-- Area Video Simulator -->
+                    <div class="absolute inset-0 z-0 bg-black">
+                        <video autoPlay loop muted playsInline 
+                               class="absolute inset-0 w-full h-full object-cover opacity-60 transition-all duration-700 ease-out"
+                               :style="{ filter: colorGrade === 'Warm' ? 'sepia(0.3) saturate(1.1) hue-rotate(-5deg) contrast(1.05)' : (colorGrade === 'Noir' ? 'grayscale(1) contrast(1.4) brightness(0.9)' : (colorGrade === 'Cyber' ? 'hue-rotate(140deg) saturate(1.8) contrast(1.1)' : 'none')) }">
+                            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260406_133058_0504132a-0cf3-4450-a370-8ea3b05c95d4.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    </div>
+
+                    <!-- Label Atas -->
+                    <div class="relative z-10 flex justify-between items-center w-full">
+                        <div class="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-[10px] text-primary uppercase tracking-widest flex items-center gap-1.5 font-bold">
+                            <i data-lucide="sparkles" class="w-2.5 h-2.5 animate-pulse"></i>
+                            Interactive Grading
+                        </div>
+                        <span class="text-xs text-primary/50">01</span>
+                    </div>
+
+                    <!-- Kontrol Interface -->
+                    <div class="relative z-10 mt-auto flex flex-col gap-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-[#E1E0CC] leading-tight mb-2">Studio Canvas.</h3>
+                            <p class="text-[11px] text-gray-400">Pilih grading visual secara real-time:</p>
+                        </div>
+                        
+                        <!-- Pilihan Tombol Simulator -->
+                        <div class="grid grid-cols-4 gap-1 bg-black/45 p-1 rounded-lg backdrop-blur-sm border border-white/5">
+                            <template x-for="grade in ['Warm', 'Noir', 'Cyber', 'Raw']">
+                                <button @click.stop="colorGrade = grade" 
+                                        :class="colorGrade === grade ? 'bg-primary text-black' : 'text-gray-400 hover:text-white hover:bg-white/5'"
+                                        class="text-[9px] font-bold py-1 px-1 rounded transition-all tracking-wide"
+                                        x-text="grade">
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: STORYBOARD DENGAN GRID TAGS -->
+                <div class="spotlight-card fade-scale-reveal bg-[#212121] rounded-2xl p-6 h-full flex flex-col justify-between border border-white/[0.03] group hover:border-primary/20 transition-all duration-300 min-h-[420px]">
+                    <div class="spotlight-layer absolute pointer-events-none transition-opacity duration-300 opacity-0 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgba(222,219,200,0.08)_0%,transparent_70%)] inset-0 z-20"></div>
+
+                    <div class="flex flex-col gap-6 relative z-10">
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-lg overflow-hidden border border-white/10 shadow-lg">
+                                <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171918_4a5edc79-d78f-4637-ac8b-53c43c220606.png&w=1280&q=85" 
+                                     alt="Representasi Storyboard" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <span class="text-xs text-primary/50">02</span>
+                        </div>
+
+                        <div>
+                            <span class="text-[10px] text-primary font-bold uppercase tracking-widest block mb-1">PROYEK STORYBOARD</span>
+                            <h3 class="text-lg md:text-xl font-bold text-[#E1E0CC]">Eksplorasi Frame.</h3>
+                        </div>
+
+                        <!-- Badge List -->
+                        <div class="flex flex-wrap gap-1 my-1">
+                            <template x-for="tag in ['Dynamic Frame', 'Continuity', 'VFX Previews']">
+                                <span class="text-[9px] px-2 py-0.5 rounded bg-[#2a2a2a] text-gray-300 border border-white/5" x-text="tag"></span>
+                            </template>
+                        </div>
+
+                        <ul class="flex flex-col gap-3">
+                            <li class="flex items-start gap-2 text-xs text-gray-400">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0"></i>
+                                <span>Pembuatan draf visual kilat otomatis.</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-xs text-gray-400">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0"></i>
+                                <span>Sinkronisasi ke editor non-linear.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button class="relative z-10 flex items-center gap-1.5 text-xs text-primary/80 group-hover:text-primary font-semibold uppercase tracking-wider transition-colors pt-6 border-t border-white/5 mt-4">
+                        <span>Telusuri Modul</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- CARD 3: SMART CRITIQUES DENGAN WIDGET TIMELINE PINTAR -->
+                <div class="spotlight-card fade-scale-reveal bg-[#212121] rounded-2xl p-6 h-full flex flex-col justify-between border border-white/[0.03] group hover:border-primary/20 transition-all duration-300 min-h-[420px]">
+                    <div class="spotlight-layer absolute pointer-events-none transition-opacity duration-300 opacity-0 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgba(222,219,200,0.08)_0%,transparent_70%)] inset-0 z-20"></div>
+
+                    <div class="flex flex-col gap-5 relative z-10">
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-lg overflow-hidden border border-white/10 shadow-lg">
+                                <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171741_ed9845ab-f5b2-4018-8ce7-07cc01823522.png&w=1280&q=85" 
+                                     alt="Review dan Kritik" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <span class="text-xs text-primary/50">03</span>
+                        </div>
+
+                        <div>
+                            <span class="text-[10px] text-primary font-bold uppercase tracking-widest block mb-1">SMART CRITIQUES</span>
+                            <h3 class="text-lg md:text-xl font-bold text-[#E1E0CC]">Review Berbasis AI.</h3>
+                        </div>
+
+                        <!-- Widget Catatan Timeline -->
+                        <div class="bg-black/40 p-2.5 rounded-lg border border-white/5 flex flex-col gap-1.5">
+                            <div class="flex justify-between text-[9px] text-primary/60 font-bold">
+                                <span>Timeline Frame 242</span>
+                                <span class="text-[#a5f3fc]">Feedback</span>
+                            </div>
+                            <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full w-[65%] bg-primary"></div>
+                            </div>
+                            <span class="text-[10px] text-gray-400 italic">"Sesuaikan pencahayaan di sudut kanan."</span>
+                        </div>
+
+                        <ul class="flex flex-col gap-3">
+                            <li class="flex items-start gap-2 text-xs text-gray-400">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0"></i>
+                                <span>Analisis warna otomatis berbasis AI.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button class="relative z-10 flex items-center gap-1.5 text-xs text-primary/80 group-hover:text-primary font-semibold uppercase tracking-wider transition-colors pt-6 border-t border-white/5 mt-4">
+                        <span>Buka Umpan Balik</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- CARD 4: IMMERSION CAPSULE DENGAN TABS YANG BERFUNGSI -->
+                <div class="spotlight-card fade-scale-reveal bg-[#212121] rounded-2xl p-6 h-full flex flex-col justify-between border border-white/[0.03] group hover:border-primary/20 transition-all duration-300 min-h-[420px]">
+                    <div class="spotlight-layer absolute pointer-events-none transition-opacity duration-300 opacity-0 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgba(222,219,200,0.08)_0%,transparent_70%)] inset-0 z-20"></div>
+
+                    <div class="flex flex-col gap-5 relative z-10">
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-lg overflow-hidden border border-white/10 shadow-lg">
+                                <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171809_f56666dc-c099-4778-ad82-9ad4f209567b.png&w=1280&q=85" 
+                                     alt="Immersion Capsule" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <span class="text-xs text-primary/50">04</span>
+                        </div>
+
+                        <div>
+                            <span class="text-[10px] text-primary font-bold uppercase tracking-widest block mb-1">MODE HEMAT GANGGUAN</span>
+                            <h3 class="text-lg md:text-xl font-bold text-[#E1E0CC]">Immersion Capsule.</h3>
+                        </div>
+
+                        <!-- Interaktivitas Tab Berbasis Alpine -->
+                        <div class="flex gap-1 border-b border-white/10 pb-2">
+                            <template x-for="tab in ['sound', 'focus', 'sync']">
+                                <button @click.stop="activeCapsuleTab = tab"
+                                        :class="activeCapsuleTab === tab ? 'bg-[#333] text-primary' : 'text-gray-500 hover:text-gray-300'"
+                                        class="text-[9px] px-2 py-0.5 rounded uppercase tracking-wider font-semibold transition-all"
+                                        x-text="tab">
+                                </button>
+                            </template>
+                        </div>
+
+                        <!-- Konten Tab Dinamis -->
+                        <div class="min-h-[64px] flex items-center">
+                            <div x-show="activeCapsuleTab === 'sound'" class="flex gap-2 items-center text-xs text-gray-400" x-transition>
+                                <i data-lucide="volume-2" class="w-4 h-4 text-primary animate-bounce"></i>
+                                <span>Musik latar ambient analog memicu fokus penuh Anda.</span>
+                            </div>
+                            <div x-show="activeCapsuleTab === 'focus'" class="flex gap-2 items-center text-xs text-gray-400" x-transition x-cloak>
+                                <i data-lucide="sliders" class="w-4 h-4 text-primary rotate-45"></i>
+                                <span>Membisukan semua notifikasi pengganggu secara pintar.</span>
+                            </div>
+                            <div x-show="activeCapsuleTab === 'sync'" class="flex gap-2 items-center text-xs text-gray-400" x-transition x-cloak>
+                                <i data-lucide="film" class="w-4 h-4 text-primary"></i>
+                                <span>Penyelarasan render otomatis dengan jadwal istirahat Anda.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="relative z-10 flex items-center gap-1.5 text-xs text-primary/80 group-hover:text-primary font-semibold uppercase tracking-wider transition-colors pt-6 border-t border-white/5 mt-4">
+                        <span>Aktifkan Fokus</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="relative bg-[#080808] border-t border-white/5 py-20 px-4 sm:px-6 md:px-12 overflow-hidden">
+        
+        <!-- Pendaran Latar Belakang -->
+        <div class="absolute bottom-0 right-0 w-[450px] h-[450px] bg-primary/5 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 relative z-10">
+          
+            <!-- Informasi Utama -->
+            <div class="md:col-span-6 flex flex-col gap-6">
+                <span class="text-xl font-bold tracking-widest text-primary font-serif-italic">PRISMA*</span>
+                <p class="text-gray-400 text-sm max-w-sm font-light leading-relaxed">
+                    Ekosistem visual premium dengan kedalaman narasi sinematik terbaik. Mari bersatu menciptakan karya legendaris generasi masa depan.
+                </p>
+                <div class="flex items-center gap-4 text-xs text-gray-500 font-medium">
+                    <span>&copy; <span id="year"></span> PRISMA STUDIO.</span>
+                    <span>&bull;</span>
+                    <span class="hover:text-primary cursor-pointer transition-colors">KEBIJAKAN PRIVASI</span>
+                </div>
+            </div>
+
+            <!-- Tautan Navigasi Cepat -->
+            <div class="md:col-span-3 flex flex-col gap-4">
+                <span class="text-xs uppercase tracking-widest text-primary font-semibold">Tautan Studio</span>
+                <ul class="flex flex-col gap-2.5 text-sm text-gray-400 font-light">
+                    <li><button onclick="scrollToSection('hero')" class="hover:text-primary transition-colors text-left">Lab Utama</button></li>
+                    <li><button onclick="scrollToSection('about')" class="hover:text-primary transition-colors text-left">Tentang Marcus</button></li>
+                    <li><button onclick="scrollToSection('features')" class="hover:text-primary transition-colors text-left">Fitur Unggulan</button></li>
+                    <li><button onclick="scrollToSection('features')" class="hover:text-primary transition-colors text-left">Simulasi Grading</button></li>
+                </ul>
+            </div>
+
+            <!-- Formulir Berlangganan Buletin -->
+            <div class="md:col-span-3 flex flex-col gap-4">
+                <span class="text-xs uppercase tracking-widest text-primary font-semibold">Berlangganan Buletin</span>
+                <p class="text-gray-400 text-xs font-light leading-relaxed mb-1">
+                    Dapatkan pembaruan langsung tentang aset grading & workshop gratis.
+                </p>
+                <div class="flex gap-2 w-full max-w-sm">
+                    <input type="email" placeholder="Alamat email Anda" class="bg-neutral-900 border border-white/10 rounded-full px-4 py-2 text-xs text-[#E1E0CC] placeholder-gray-600 focus:outline-none focus:border-primary w-full transition-colors">
+                    <button class="bg-primary hover:bg-white text-black p-2.5 rounded-full flex-shrink-0 transition-all duration-300 transform active:scale-95" aria-label="Kirim email">
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- INTERACTION SCRIPTS -->
+    <script src="script.js"></script>
+</body>
+</html>
